@@ -1,7 +1,7 @@
 fastapi==0.165.0
 uvicorn[standard]==0.54.0
 httpx==0.28.1
-cryptography==50.0.2
+cryptography==51.0.1
 pydantic==2.14.4
 nats-py==2.17.0
 # fastapi 0.165.0 llama opentelemetry _logs.get_logger con 3 argumentos; 1.46.0 cambió la firma.
