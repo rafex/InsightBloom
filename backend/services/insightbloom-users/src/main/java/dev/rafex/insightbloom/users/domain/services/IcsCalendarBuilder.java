@@ -4,10 +4,15 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
 public class IcsCalendarBuilder {
+
+    // Fecha-hora UTC de RFC 5545 (forma 2): 20260801T150000Z, con una sola Z y sin fracción.
+    private static final DateTimeFormatter ICS_UTC =
+            DateTimeFormatter.ofPattern("yyyyMMdd'T'HHmmss'Z'").withZone(ZoneOffset.UTC);
 
     public static class CalendarEventInput {
         public final String name;
@@ -36,7 +41,7 @@ public class IcsCalendarBuilder {
     }
 
     private static String formatUtc(Instant instant) {
-        return instant.toString().replace("-", "").replace(":", "").split("\\.")[0] + "Z";
+        return ICS_UTC.format(instant);
     }
 
     private static String escapeIcsText(String text) {
